@@ -13,6 +13,7 @@
 #    project-planning/pstack-findings/.
 # 6. No agent may change the project's .claude/settings.json or settings.local.json:
 #    permission rules are the human's decision.
+# 7. Only PM may write the project-root README.md.
 #
 # Main-session calls carry no agent_type and are not blocked here; CLAUDE.md governs them.
 # Exit 2 blocks the call and shows stderr to the agent as the reason.
@@ -88,6 +89,12 @@ esac
 case "$REL" in
     .claude/settings.json|.claude/settings.local.json) block "$AGENT may not change $REL — permission rules are the human's decision. If a permission check blocked you, say so in your final message with the exact action that was refused." ;;
 esac
+
+# Only PM writes the project README (final checkpoint). The project's Edit(/README.md)
+# allow rule covers every agent, so this is what keeps it PM's.
+if [ "$REL" = "README.md" ] && [ "$AGENT" != "pm" ]; then
+    block "$AGENT may not write README.md — PM produces it at the final checkpoint. Record what it should say as a note for PM instead."
+fi
 
 # Only PM may change the Module Map
 if [ "$REL" = "project-planning/status.md" ] && [ "$AGENT" != "pm" ]; then
