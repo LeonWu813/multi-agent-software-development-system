@@ -320,7 +320,7 @@ Every agent that writes a Last Action block (all but Retrospective) replaces the
   - `project-planning/retrospective/` and `retrospective/drafts/` (empty directories)
   - `project-planning/pstack-findings/` is not scaffolded — the coordinator creates it with the first findings file
 - Also copies `templates/CLAUDE.tmpl.md` to `<project-root>/CLAUDE.md` (skipped, with a warning, if one already exists)
-- Copies `templates/settings.tmpl.json` to `<project-root>/.claude/settings.json`: allow rules for the writes the flow always needs (`project-planning/` files and `git add`/`commit`/`tag`), so Claude Code's auto-mode permission check does not refuse a PM apply pass or an agent's commit. If the file already exists it is left untouched, and the script prints the rules it is missing for the human to add
+- Copies `templates/settings.tmpl.json` to `<project-root>/.claude/settings.json`: allow rules for what the flow always needs (`project-planning/` files, the final-checkpoint `README.md`, `git add`/`commit`/`tag`, and spawning `pm`/`doc-sync`/`tech-lead`), so Claude Code's auto-mode permission check does not refuse a PM apply pass, an agent's commit, or the coordinator starting a framework agent. If the file already exists it is left untouched, and the script prints the rules it is missing for the human to add
 - Runs `git init` when the project root is not yet a git repository — every agent commits its work, so the project must be one
 - Idempotent — safe to run if some dirs already exist
 - Takes project root path as argument
@@ -775,7 +775,7 @@ The messages are written for the human and in the `claude --agent` form. In one-
 │   │   ├── templates/
 │   │   │   ├── prd.tmpl.md                        # Blank PRD skeleton (sections 1–9, incl. Adopted Conventions)
 │   │   │   ├── CLAUDE.tmpl.md                     # Coordinator Instructions — scaffolded to project root
-│   │   │   ├── settings.tmpl.json                 # Allow rules for planning writes + git add/commit/tag — scaffolded to .claude/settings.json
+│   │   │   ├── settings.tmpl.json                 # Allow rules for planning/README writes, git add/commit/tag, framework agents — scaffolded to .claude/settings.json
 │   │   │   └── global-CLAUDE.tmpl.md              # Source for ~/.claude/CLAUDE.md safety net (deployed by hand)
 │   │   ├── references/
 │   │   │   ├── writing-standards.md               # Detailed writing guidance + examples
@@ -1335,7 +1335,7 @@ Complete list of files to create, in order:
 | 2 | `.claude/skills/prd-format/templates/prd.tmpl.md` | Blank PRD skeleton with placeholder text |
 | 3 | `.claude/skills/prd-format/templates/CLAUDE.tmpl.md` | Coordinator Instructions (run mode, ownership rules, Required pstack steps) scaffolded to project root |
 | 4 | `.claude/skills/prd-format/templates/global-CLAUDE.tmpl.md` | Source for the `~/.claude/CLAUDE.md` safety net (deployed by hand) |
-| 4a | `.claude/skills/prd-format/templates/settings.tmpl.json` | Allow rules (`project-planning/` writes, `git add`/`commit`/`tag`) scaffolded to the project's `.claude/settings.json` |
+| 4a | `.claude/skills/prd-format/templates/settings.tmpl.json` | Allow rules (`project-planning/` and `README.md` writes, `git add`/`commit`/`tag`, `Agent(pm|doc-sync|tech-lead)`) scaffolded to the project's `.claude/settings.json` |
 | 5 | `.claude/skills/prd-format/references/writing-standards.md` | Detailed writing guidance with good/bad examples |
 | 6 | `.claude/skills/prd-format/references/anti-patterns.md` | Common PRD mistakes with corrections |
 | 7 | `.claude/skills/prd-format/references/readme-standards.md` | Final-checkpoint README standards |

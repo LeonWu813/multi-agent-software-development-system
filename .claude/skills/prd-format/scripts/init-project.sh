@@ -91,8 +91,10 @@ fi
 
 # ---------------------------------------------------------------------------
 # Copy .claude/settings.json from template: allow rules for the writes the flow
-# always needs (project-planning/ files, git add/commit/tag), so Claude Code's
-# auto-mode permission check does not refuse a PM apply pass or an agent commit.
+# always needs (project-planning/ files, the final-checkpoint README.md, git
+# add/commit/tag, spawning pm/doc-sync/tech-lead), so Claude Code's auto-mode
+# permission check does not refuse a PM apply pass, an agent commit, or the
+# coordinator starting a framework agent.
 # Never modify an existing file — permission rules are the human's; list what
 # is missing instead.
 # ---------------------------------------------------------------------------

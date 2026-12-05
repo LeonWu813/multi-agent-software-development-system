@@ -2,9 +2,13 @@
   "permissions": {
     "allow": [
       "Edit(/project-planning/**)",
+      "Edit(/README.md)",
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(git tag *)"
+      "Bash(git tag *)",
+      "Agent(pm)",
+      "Agent(doc-sync)",
+      "Agent(tech-lead)"
     ]
   }
 }
